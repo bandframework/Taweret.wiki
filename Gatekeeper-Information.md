@@ -9,11 +9,12 @@ Only Taweret gatekeepers are allowed to publish releases and at present one gate
 7. Run `tar tvfz` on each and confirm correct contents including the presence of the LICENSE file
 8. __TBD__ [Sign the distributions?](https://packaging.python.org/en/latest/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows/#signing-the-distribution-packages)?
 9. Create a clean virtual environment, update `pip`, and install `twine`.
-10. Use that venv to publish the distributions to PyPI following the [twine instructions](https://twine.readthedocs.io/en/stable/index.html#using-twine).
+10. Use that venv to publish the distributions to TestPyPI first following the [twine instructions](https://twine.readthedocs.io/en/stable/index.html#using-twine). Note that to upload distributions, you will need to know either your username and password or an API token that you can generate on the TestPyPI website under your personal settings. You will also need this for the real upload to PyPI. These are also completely different accounts, so you will need to be a user of both TestPyPI and PyPI to perform these actions.
 11. For both the source distribution and universal binary wheel, in a clean virtual environment
-    * install the new release from PyPI with pip,
+    * install the new release from TestPyPI with pip,
     * `import Taweret`
     * `Taweret.__version__` and confirm correct version number of new release
     * `Taweret.test()` and confirm success
+12. Once the new version has been tested, repeat steps 10 and 11, but now uploading to PyPI.
 
 Note that the twine instructions mention signing the packages with GPG, but [it appears](https://blog.pypi.org/posts/2023-05-23-removing-pgp/) that this is no longer meaningful.
