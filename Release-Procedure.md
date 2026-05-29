@@ -1,5 +1,7 @@
 Only Taweret gatekeepers are allowed to publish releases and at present one gatekeeper is responsible for publishing a fully-tested source distribution and a fully-tested universal binary wheel to PyPI.  While the following procedure provides a rough outline of what steps should be taken to do this, the gatekeeper is responsible for determining the actual steps to carry out.
 
+How to determine the version tag of the release: if a release is to fix a bug or add some documentation that is significant enough to garner a new release, update the Z number of the version tag. If the work done is a new mixing method or model that does not substantially alter the user interface, i.e., keeps the original structure of the package intact, update the Y number. If the release alters the user interface to the extent that the package becomes significantly different to run or invoke than previously, or if a new addition entangles with older mixing methods or models, then update the X number of the release.
+
 1. Create and push a tag `vX.Y.Z` corresponding to the release. This will trigger the `release` GitHub action and build the distributions that can then be tested before uploading to PyPI.
 2. Create a __draft__ release with the correct tag `vX.Y.Z` and on the associated release branch `release/vX.Y`.
 3. Confirm that all jobs pass from step 1.
