@@ -1,9 +1,21 @@
 Only Taweret gatekeepers are allowed to publish releases and at present one gatekeeper is responsible for publishing a fully-tested source distribution and a fully-tested universal binary wheel to PyPI.  While the following procedure provides a rough outline of what steps should be taken to do this, the gatekeeper is responsible for determining the actual steps to carry out.
 
+__Releases:__ A release is only tagged once it has been deemed a ``well-studied commit" on `main`. This means that the required PR to merge changes has been reviewed, the GitHub Actions triggered by the commits to this PR have passed, and the PR has been merged into `main`. Once this has been done, the necessary GitHub Actions triggered by this merge will need to have passed, and the resulting artifacts inspected. The steps below in the Pre-Release Procedure outline these checks.
+
+__Pre-Release Procedure:__
+
+1. Make desired changes to the package by committing on a branch or fork of the package.
+2. Open a new PR into `main` from this branch/fork and ensure that all GitHub Actions are passing. At this step, also check that the GitHub Actions that are running on the pushes to the PR and that will be run when the PR is merged into `main` are sufficient to test the new information included in the PR.
+3. The PR is reviewed by the gatekeeper and approved for merging into `main`. The gatekeeper may also check Actions logs to ensure they are all passing as expected and no other problems are occurring. The gatekeeper then merges this PR into `main`.
+4. Once the PR has been merged, all GitHub Actions running on this merge must be passing. At this step, it may also be useful to check Actions logs again to ensure they are correctly running.
+5. Download the artifacts from the release and ensure that they are correct and contain the necessary information, e.g., license info, version number, etc., before moving on to the Release Procedure below.
+
 __How to determine the version tag of the release:__ If a release is to fix a bug or add some documentation that is significant enough to garner a new release, update the Z number of the version tag. If the work done is a new mixing method or model that does not substantially alter the user interface, i.e., keeps the original structure of the package intact, update the Y number. If the release alters the user interface to the extent that the package becomes significantly different to run or invoke than previously, or if a new addition entangles with older mixing methods or models, then update the X number of the release.
 
-1. Create and push a tag `vX.Y.Z` corresponding to the release. This will trigger the `release` GitHub action and build the distributions that can then be tested before uploading to PyPI.
-2. Create a __draft__ release with the correct tag `vX.Y.Z` and on the associated release branch `release/vX.Y`.
+__Release Procedure__:
+
+1. Create and push a tag `vX.Y.Z` on `main` corresponding to the release. This will trigger the `release` GitHub action and build the distributions that can then be tested before uploading to PyPI.
+2. Create a __draft__ release with the correct tag `vX.Y.Z`.
 3. Confirm that all jobs pass from step 1.
 4. Download the source distribution and binary wheel artifacts from that job and test locally as necessary.
 5. Change the state of the release to __publish__ once all checks are finished and the release is ready for publishing to PyPI.
